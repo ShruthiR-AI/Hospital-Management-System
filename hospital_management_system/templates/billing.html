@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Billings</h1>
+            <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </header>
+        <!-- Form to add a new bill -->
+        <form method="POST">
+            <h4>Add Bill</h4>
+            <div class="form-group">
+                <label for="patient">Patient ID</label>
+                <input type="text" id="patient" name="patient" class="form-control" placeholder="Patient ID" required>
+            </div>
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input type="text" id="amount" name="amount" class="form-control" placeholder="Amount" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" name="description" class="form-control" placeholder="Description" required>
+            </div>
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status" class="form-control">
+                    <option value="pending">Pending</option>
+                    <option value="paid">Paid</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <button type="submit" name="add_bill" class="btn btn-primary">Generate Bill</button>
+        </form>
+
+        <!-- Table to display all bills -->
+        <h4 class="mt-5">Bill List</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient ID</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                    <th>Status</th> <!-- Added Status column -->
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bill in bills %}
+                <tr>
+                    <td>{{ bill[0] }}</td> <!-- Bill ID -->
+                    <td>{{ bill[1] }}</td> <!-- Patient ID -->
+                    <td>{{ bill[2] }}</td> <!-- Amount -->
+                    <td>{{ bill[3] }}</td> <!-- Description -->
+                    <td>{{ bill[4] }}</td> <!-- Status --> <!-- Display the status -->
+                    <td>
+                        <!-- Delete action -->
+                        <form action="{{ url_for('billing') }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="bill_id" value="{{ bill[0] }}">
+                            <button type="submit" name="delete_bill" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Flash messages for success or errors -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mt-3">
+                    <ul class="list-unstyled">
+                    {% for category, message in messages %}
+                        <li class="alert alert-{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>

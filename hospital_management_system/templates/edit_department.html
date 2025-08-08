@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Department</title>
+</head>
+<body>
+    <h2>Edit Department</h2>
+    <form method="POST">
+        <label for="department_name">Department Name:</label>
+        <input type="text" name="department_name" value="{{ department.name }}" required>
+        <br>
+        <label for="department_head">Department Head:</label>
+        <input type="text" name="department_head" value="{{ department.head }}" required>
+        <br>
+        <input type="submit" value="Update Department">
+    </form>
+    <a href="/departments">Back to Departments</a>
+</body>
+</html>

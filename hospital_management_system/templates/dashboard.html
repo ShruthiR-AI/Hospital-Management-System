@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Dashboard</title>
+</head>
+<body>
+    <header>
+        <h1>Hospital Management Dashboard</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('departments') }}">Departments</a></li>
+            <li><a href="{{ url_for('staff') }}">Staff Directory</a></li>
+            <li><a href="{{ url_for('patients') }}">Patient Management</a></li>
+            <li><a href="{{ url_for('appointments', patient_id=selected_patient_id) }}">Appointments</a></li>
+            <li><a href="{{ url_for('billing', patient_id=selected_patient_id) }}">Billing</a></li>
+            <li><a href="{{ url_for('medicines', patient_id=selected_patient_id) }}">Medicines</a></li> <!-- New Medicines Section -->
+        </ul>
+    </nav>
+    
+    <section>
+        <h2>Overview</h2>
+        <p>Welcome to the hospital management system dashboard. Here you can quickly access different sections of the hospital management system.</p>
+    </section>
+</body>
+</html>

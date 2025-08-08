@@ -1,0 +1,17 @@
+<!-- templates/test_results.html -->
+{% extends "layout.html" %}
+
+{% block content %}
+    <h2>Test Results for {{ patient.name }}</h2>
+    <p>Age: {{ patient.age }}</p>
+    <p>Gender: {{ patient.gender }}</p>
+
+    <h3>Results:</h3>
+    <ul>
+        {% for result in test_results %}
+            <li>{{ result.test }}: {{ result.result }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('manage_patients') }}">Back to Patients List</a>
+{% endblock %}

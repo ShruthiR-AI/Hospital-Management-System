@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Patient</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2 class="mt-5">Edit Patient</h2>
+        <form method="POST">
+            <input type="text" name="name" placeholder="Name" value="{{ patient[1] }}" required>
+            <input type="date" name="dob" placeholder="Date of Birth" value="{{ patient[2] }}" required>
+            <select name="gender" required>
+                <option value="Male" {% if patient[3] == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if patient[3] == 'Female' %}selected{% endif %}>Female</option>
+            </select>
+            <input type="text" name="phone" placeholder="Phone" value="{{ patient[4] }}" required>
+            <input type="email" name="email" placeholder="Email" value="{{ patient[5] }}" required>
+            <input type="text" name="address" placeholder="Address" value="{{ patient[6] }}" required>
+            <input type="text" name="blood_group" placeholder="Blood Group" value="{{ patient[7] }}" required>
+            <input type="text" name="insurance_info" placeholder="Insurance Info" value="{{ patient[8] }}">
+            <textarea name="medical_history" placeholder="Medical History">{{ patient[9] }}</textarea>
+            <input type="text" name="room_number" placeholder="Room Number" value="{{ patient[10] }}">
+            <button type="submit" class="btn btn-primary">Update Patient</button>
+        </form>
+    </div>
+</body>
+</html>
